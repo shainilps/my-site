@@ -5,109 +5,109 @@ title = 'File System'
 tags = ['linux', 'operating-system', 'file-system']
 +++
 
-If there is any typo or grammer mistake, please don't mind.
+If there is any typo or grammar mistake, please don't mind.
 
 [pelican](https://github.com/shainilps/pelican) is my file system which I wrote for fun and is the base for this blog.
 
-Recently I got intrested in the file systems. I always noticed that part of my OS but I never knew what exactly they did.
-Like there are lot of types of file systems for example a common one you can find in fedora systems (which i use) is btrfs(better file systems)
-I also had this xfs on a virtual machine of companies server(yes we deploy to baremetal like ancient people for the love of it).
-I learnt one quirk of these file system. the virtual machine we had no disk partition for us to interact instead they provide us
-logical volume. an abstraction over disk by linux. that make sense for a vm because its very handy. In
-logical volume you can partion, grow volume size and also do a RAID like behaviour without much effort.
-the logical volume makes an abstraction such that if you have mutlple disks it makes a pool of storage and you make
-partition out of that pool instead of managing each partion of each disk. [read more about the logical volume here](https://linuxhandbook.com/lvm-guide/).
-So the quirk of XFS file system was it can't shrink the size. means if you format a 1G volume with xfs and then you want to
-shrink without loosing data then it wont let you. I realised that after giving surprisingly large
-partition for home. but again mistake like that cost nothing becuase its production server (becuase storage is cheap, well not really).
+Recently I got interested in file systems. I always noticed that part of my OS but I never knew what exactly it did.
+Like there are a lot of types of file systems, for example a common one you can find on fedora systems (which i use) is btrfs(better file systems)
+I also had xfs on a virtual machine of our company's server (yes we deploy to baremetal like ancient people for the love of it).
+I learnt one quirk of these file systems. the virtual machine we had had no disk partition for us to interact with, instead they provided us a
+logical volume, an abstraction over disks by linux. that makes sense for a vm because it's very handy. In a
+logical volume you can partition, grow volume size and also do RAID like behaviour without much effort.
+the logical volume makes an abstraction such that if you have multiple disks it makes a pool of storage and you make
+partitions out of that pool instead of managing each partition of each disk. [read more about the logical volume here](https://linuxhandbook.com/lvm-guide/).
+So the quirk of the XFS file system was that it can't shrink. meaning if you format a 1G volume with xfs and then you want to
+shrink it without losing data, it won't let you. I realised that after giving a surprisingly large
+partition to home. but again a mistake like that costs nothing because it's a production server (because storage is cheap, well not really).
 
-So File System is one of the major component of an operating system which help you to store and do
-file operation more efficiently. Well there are ton of file systems and We are really not gonna talk
-about the types becuase too many to cover and I'm just reading how to design one on my own for
+So a File System is one of the major components of an operating system, which helps you to store and do
+file operations more efficiently. Well there are tons of file systems and we are really not gonna talk
+about the types because there are too many to cover and I'm just reading how to design one on my own for
 now(more specifically I want to make Distributed FS which is hmm rather concerning for a first try
 at this lol).
 
-Since I needed the information to build one I read a book. yes a book. suprising right ? because
-when I want something more techincal or how should I put it more better I love to read books. No
-hate to LLMs, their response feel empty when you are doing something like this (though I do use LLMs
+Since I needed the information to build one I read a book. yes a book. surprising right? because
+when I want something more technical or, how should I put it, more in depth, I love to read books. No
+hate to LLMs, but their responses feel empty when you are doing something like this (though I do use LLMs
 to help me out with different topics).
 
-So basically in file system there are couple of parts we need to cover to have one good sense of the system.
-Lets start one by one.
+So basically in a file system there are a couple of parts we need to cover to have a good sense of the system.
+Let's go one by one.
 
-**Physical Disks**: The harddisk/SSD are the actual device that stores data. Disks usually write
-data in blocks. for example a this block size can be 512 Bytes depends on the device. from this point
-we now know that computers dont write individiual bytes in storage devices they write in a block.
+**Physical Disks**: The harddisk/SSD is the actual device that stores data. Disks usually write
+data in blocks. for example this block size can be 512 Bytes depending on the device. from this point
+we now know that computers don't write individual bytes to storage devices, they write in blocks.
 
-**Disk blocks**: Well I told in last paragraph that physical disk have a block abstaraction in hardware
-level. We also have another block level abstraction over the devices in software layer too. becuase
-physical disk blocks are not really visible to us and its internal to the driver that writes to the
+**Disk blocks**: Well I said in the last paragraph that physical disks have a block abstraction at the hardware
+level. We also have another block level abstraction over the devices in the software layer too. because
+physical disk blocks are not really visible to us and it's internal to the driver that writes to the
 device. so we make our own disk abstraction over the storage devices. a typical block size can be
 512 Bytes to 4KiB. really depends on your file system.
 
-**Super Block**: Super block is basically the first block of the storage device. why this exists is pretty simple
-this stores some meta information such as format of the file system, block size, total blocks,
+**Super Block**: Super block is basically the first block of the storage device. why this exists is pretty simple:
+it stores some meta information such as format of the file system, block size, total blocks,
 inode counts, free blocks, free inodes and etc.
 
-**INode**: Inode number is your file's unique identifier on a Inode Table of the file system.
-means each file and directory(we will know about this part later) have it's
-own inode number. Inode Table is basically just a Data Structure that maps inode number the INode Data
-which have the infomration such as kind (file/dir), permission, uid, guid, number of links, size in byts,
+**INode**: Inode number is your file's unique identifier in the Inode Table of the file system.
+meaning each file and directory (we will know about this part later) has its
+own inode number. Inode Table is basically just a Data Structure that maps the inode number to the INode Data,
+which has information such as kind (file/dir), permissions, uid, gid, number of links, size in bytes,
 access time, modify time, create time, direct block pointers,
 indirect pointer and etc.
 
-**File**: Files are one of the greatest abstraction of unix systems probably. In unix systems everything
-is file. even your storage devices are files. isnt that amazing. so Files usually consist of inode number and
-file is basically just the Inode data that gets stored. file can have any format of names. wide used practice of
-files are filename.filetype. If you notice in the last pargraph I never mentioned that Inode stores file name. I will
-explain that in the directory section
+**File**: Files are probably one of the greatest abstractions of unix systems. In unix systems everything
+is a file. even your storage devices are files. isn't that amazing. so files usually consist of an inode number and
+a file is basically just the Inode data that gets stored. a file can have any format of name. widely used practice for
+files is filename.filetype. If you notice, in the last paragraph I never mentioned that the Inode stores the file name. I will
+explain that in the directory section.
 
-**Directory**: A Directory or a Folder is a regular file. really it's just a file whose data is just
+**Directory**: A Directory or a Folder is a regular file. really it's just a file whose data is just a
 map of filename and inode number. example: (example.txt 102) (main.c 33). From this you now know that
-file names just belong to directory.
+file names just belong to directories.
 
-**link**: In linux if you want to delete a file you need to do unlink syscall. why do you think its
-called unlink ? the reason is pretty simple each inode have an link from a directory. means a
-filename -> inode_number creates a link. when the link count goes to 0 the file is deleted or inode
-is deallocated. Linux system have two concepts hard link and symbolic link. hard links means each
-file name have same inode. so if you have file inode number 102 and you make a name file.txt
-file2.txt both dont occupy new space at all. becuase both just points to same inode and they are
-basically same file. as for the symbolic link its a pointer to the file path. means its a file that
-stores the information like file2 located in /home/soemwhere/somewhere. anayways you can read about
-it more and I wont go more in detail about the symlink and hardlink here.
+**link**: In linux if you want to delete a file you need to do the unlink syscall. why do you think it's
+called unlink? the reason is pretty simple: each inode has a link from a directory. meaning a
+filename -> inode_number creates a link. when the link count goes to 0 the file is deleted or the inode
+is deallocated. Linux systems have two concepts, hard link and symbolic link. hard links mean each
+file name has the same inode. so if you have a file with inode number 102 and you make the names file.txt and
+file2.txt, both don't occupy new space at all, because both just point to the same inode and they are
+basically the same file. as for the symbolic link, it's a pointer to the file path. meaning it's a file that
+stores information like file2 is located in /home/somewhere/somewhere. anyways you can read more about
+it, I won't go into more detail about the symlink and hardlink here.
 
-# How to make a File System ?
+# How to make a File System?
 
-So After learning the above concept I wondered how to make my own file system. I got to know
-that there is two types of file systems. one who run in kernel space and one runs on user space.
-FUSE if you ever heard It lets you run a file system in userspace. Inorder to understand we need to
-understand how usually file systems are invoked.
+So after learning the above concepts I wondered how to make my own file system. I got to know
+that there are two types of file systems: one that runs in kernel space and one that runs in user space.
+FUSE, if you have ever heard of it, lets you run a file system in userspace. In order to understand it we need to
+understand how file systems are usually invoked.
 
-usually when you do write on a file, a write syscall gets invoked. it then forward the calls to
-VFS (virtual file system). Think of it as a interface for the all file system by kernel. So the
-file system such as xfs, btrfs and etc register thier name here. usually in linux you mount the
-file system to a directory. this is very interesting. becasue you can mount a / to a 20G parition of
-disk lets call it A. and then you can mount /home to another parition B which is 100G. and both parition can
-be different file system. Now when you make a write to a file the path gets resovled so thats way you know
-which directory your file lies and then you invoke the registered file system driver to do the operation such as
+usually when you write to a file, a write syscall gets invoked. it then forwards the call to
+VFS (virtual file system). Think of it as an interface for all the file systems by the kernel. So
+file systems such as xfs, btrfs and etc register their name here. usually in linux you mount the
+file system to a directory. this is very interesting, because you can mount / to a 20G partition of a
+disk, let's call it A, and then you can mount /home to another partition B which is 100G. and both partitions can
+be different file systems. Now when you write to a file the path gets resolved, that's how you know
+which directory your file lies in, and then the registered file system driver is invoked to do the operation, such as
 write 5 bytes to a file called /home/example.txt.
 
-Fuse also does the same thing but the kernel leve file system usually registered at kernel leve and
-its pretty vulerable, If your file system crash you may crash entire kernel. So user space file
-system like FUSE lets you do file operation in user space. but how ? Fuse itself isnt a file
-system its a interface which registers itself to the VFS. so any file operation related to the FUSE
-mounted file system delegated to the FUSE and then FUSE lets makes the call of calling your program to
-do the operation. usually FUSE wont really call, we implemnt the function for FUSE to call.
+FUSE also does the same thing, but a kernel level file system is usually registered at kernel level and
+it's pretty vulnerable. If your file system crashes you may crash the entire kernel. So a user space file
+system like FUSE lets you do file operations in user space. but how? FUSE itself isn't a file
+system, it's an interface which registers itself to the VFS. so any file operation related to a FUSE
+mounted file system is delegated to FUSE and then FUSE calls your program to
+do the operation. usually FUSE won't really call it on its own, we implement the functions for FUSE to call.
 
-so a quick guide to how to make a FUSE file sytem is [Write a filesystem with FUSE](https://engineering.facile.it/blog/eng/write-filesystem-fuse/)
+so a quick guide on how to make a FUSE file system is [Write a filesystem with FUSE](https://engineering.facile.it/blog/eng/write-filesystem-fuse/)
 
-Now you know how the file system actually works. Now Let's Design and See How the different component of
-File System fit together in actual disk.
+Now you know how the file system actually works. Now let's design it and see how the different components of a
+File System fit together on an actual disk.
 
-Though my file system have one feature you wont ecounter in other file system which is keepiing revision. means I take
-snapshot of every file changes at a certain interval. you can access different version of file in very straightforward method.
-though I wont really dicuss this feature of the file system here. Let's keep the design little constrained. Lets make a
-128MB file system. I'm limiting the size here becuase It keeps the design simple.
+Though my file system has one feature you won't encounter in other file systems, which is keeping revisions. meaning I take a
+snapshot of every file change at a certain interval. you can access different versions of a file in a very straightforward way.
+though I won't really discuss this feature of the file system here. Let's keep the design a little constrained. Let's make a
+128MB file system. I'm limiting the size here because it keeps the design simple.
 
 ```text
 128 MB disk = 32,768 blocks x 4096 bytes
@@ -120,10 +120,10 @@ block:  0       1        2        3 - 66        67 - 32767
        1 blk   1 blk    1 blk     64 blks      32,701 blks
 ```
 
-each block of our file system will be 4096. means 128mb is split as 4096 blocks and we will do operation on this block level.
-that makes around 32,768 blocks.
+each block of our file system will be 4096 bytes. meaning 128MB is split into 4096-byte blocks and we will do operations at this block level.
+that makes 32,768 blocks.
 
-Now how a super block looks ?
+Now how does a super block look?
 
 superblock (block 0, first 88 bytes used, rest is zero):
 
@@ -148,14 +148,14 @@ How the numbers change at 128 MB:
 - free_blocks: 32,768 − 67 = 32,701
 - free_inodes: 1024 − 2 = 1022
 
-super block as you can see stores a summary of your whole disk. there are two counts we need to keep track
-which are very important. that is inode usage count and block usage count. these two are very important.
+super block as you can see stores a summary of your whole disk. there are two things we need to keep track of
+which are very important: inode usage and block usage.
 for this we can use a bitmap data structure.
 
-bitmap is just an array and you can keep count using the array index. but using directy array will waste lot
-of storage becuase lets say you make an array of 1 byte each. now storing 0 block is used in array would look
-like arr[0]=1 but even byte is too much to store this info if you notice. 1 byte have 8bits so you can store 8 block
-information in one single array index. that is exactly what bitmap is.
+bitmap is just an array and you can keep count using the array index. but using a direct array will waste a lot
+of storage, because let's say you make an array of 1 byte each. now storing "block 0 is used" in the array would look
+like arr[0]=1, but even a byte is too much to store this info if you notice. 1 byte has 8 bits so you can store 8 blocks'
+information in one single array index. that is exactly what a bitmap is.
 
 block `n` lives in byte `n / 8`, bit `n % 8`.
 
@@ -164,9 +164,9 @@ eg: block 67 -> 67 / 8 = byte 8, 67 % 8 = bit 3.
 mark used: `bitmap[n / 8] |= 1 << (n % 8)`
 mark free: `bitmap[n / 8] &= !(1 << (n % 8))`
 
-now lets move on to the next structure that is inode table. inode table is a block which keeps the track of every inode you a have in your device.
-these just store the info of the data structure as you encode it. in my file system each inode was 256 bytes and laid next to each other.
-it lived in block 3-66 ie 64 blocks(4096 Bytes per block) => 1024 inodes.
+now let's move on to the next structure, the inode table. the inode table keeps track of every inode you have on your device.
+it just stores the info of the data structure as you encode it. in my file system each inode was 256 bytes and they were laid next to each other.
+it lived in blocks 3-66 ie 64 blocks (4096 Bytes per block) => 1024 inodes.
 
 example inode (256 bytes):
 
@@ -180,11 +180,11 @@ example inode (256 bytes):
 | 152        | indirect pointer (unused)                  |
 | 168        | nlink                                      |
 
-for the data that is stored 67 onwards. you write to each block not to bytes thats the trick.
+the data is stored from block 67 onwards. you write to each block, not to bytes, that's the trick.
 
-Well this is about the basics of the file system. Actual File systems follow the principle but they have more robust
-implementation. If you want to write an File system use the FUSE approach that will let you run a file system
-in user space. so bug in the file system wont crash your kernel. I'm not planning to write a serious file system
+Well this is about the basics of the file system. Actual File systems follow the same principles but they have more robust
+implementations. If you want to write a File system, use the FUSE approach, which will let you run a file system
+in user space. so a bug in the file system won't crash your kernel. I'm not planning to write a serious file system
 but I would like to make `Pelican` a distributed one.
 
 Happy hacking <3
