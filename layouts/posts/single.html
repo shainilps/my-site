@@ -1,0 +1,18 @@
+{{ define "main" }}
+
+<article>
+    <h1>{{ .Title }}</h1>
+
+    {{ partial "series_nav.html" (dict "page" . "where" "top") }}
+
+    {{ if .Params.toc }}
+        <aside {{ if .Params.tocBorder }} class="toc" {{ end }}>
+            {{ .TableOfContents }}
+        </aside>
+    {{ end }}
+
+    {{ .Content }}
+
+    {{ partial "series_nav.html" (dict "page" . "where" "bottom") }}
+</article>
+{{ end }}

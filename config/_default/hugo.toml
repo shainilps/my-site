@@ -1,8 +1,5 @@
 # -- Site Configuration --
-# Refer to the theme docs for more details about each of these parameters.
-# https://blowfish.page/docs/getting-started/
-
-# theme = "blowfish" 
+# No external theme: every template lives in layouts/, styles in assets/css/.
 baseURL = "https://shainilps.com/"
 # baseURL = "https://your_domain.com/"
 defaultContentLanguage = "en"
@@ -26,6 +23,7 @@ enableEmoji = true
 
 [taxonomies]
   tag = "tags"
+  series = "series"
 
 [sitemap]
   changefreq = 'daily'
@@ -64,3 +62,10 @@ enableEmoji = true
       name = 'fragmentrefs'
       type = 'fragments'
       weight = 10
+
+# values the templates read (originally the nostyleplease theme defaults)
+[params.theme_config]
+  appearance     = "auto"        # auto | light | dark
+  back_home_text = ".."
+  date_format    = "2006-01-02"
+  isShowFooter   = true

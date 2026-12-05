@@ -1,0 +1,15 @@
+{{- /*
+  Returns the posts of one series in reading order.
+  Input: a series term page.
+  Order: series_weight from front matter if set, otherwise oldest post first.
+*/ -}}
+{{- $items := slice -}}
+{{- range .Pages -}}
+  {{- $key := printf "%06d-%012d" (int (.Params.series_weight | default 0)) .Date.Unix -}}
+  {{- $items = $items | append (dict "key" $key "page" .) -}}
+{{- end -}}
+{{- $pages := slice -}}
+{{- range sort $items "key" -}}
+  {{- $pages = $pages | append .page -}}
+{{- end -}}
+{{- return $pages -}}

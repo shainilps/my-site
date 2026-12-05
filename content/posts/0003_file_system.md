@@ -2,7 +2,7 @@
 date = '2026-11-13T00:00:00+05:30'
 draft = false
 title = 'File System'
-tags = ['linux', 'operating-system', 'file-system']
+tags = ['file-system', 'fuse']
 +++
 
 If there is any typo or grammar mistake, please don't mind.

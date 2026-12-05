@@ -1,0 +1,18 @@
+{{ define "main" }}
+{{ partial "back_link.html" .}}
+
+<h1>{{ .Title }}</h1>
+
+{{ .Content }}
+
+{{- $pages := partial "series_pages.html" . }}
+<p>{{ len $pages }} part{{ if ne (len $pages) 1 }}s{{ end }}, read in order:</p>
+<ol class="series-list">
+    {{- range $pages }}
+    <li>
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        <span class="muted">{{ .Date | time.Format site.Params.theme_config.date_format }}</span>
+    </li>
+    {{- end }}
+</ol>
+{{ end }}

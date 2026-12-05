@@ -1,0 +1,29 @@
+{{- /*
+  Series box for a post. Call with (dict "page" . "where" "top"|"bottom").
+  top:    lists every part of the series, current one in bold
+  bottom: previous / next part links
+*/ -}}
+{{- $page := .page -}}
+{{- $where := .where -}}
+{{- range $page.GetTerms "series" -}}
+  {{- $term := . -}}
+  {{- $pages := partial "series_pages.html" $term -}}
+  {{- $idx := 0 -}}
+  {{- range $i, $p := $pages -}}{{- if eq $p $page -}}{{- $idx = $i -}}{{- end -}}{{- end -}}
+
+  {{- if eq $where "top" }}
+  <aside class="series">
+    <p>part {{ add $idx 1 }} of {{ len $pages }} in the series <a href="{{ $term.RelPermalink }}">{{ $term.Title }}</a></p>
+    <ol>
+      {{- range $pages }}
+      <li>{{ if eq . $page }}<strong>{{ .Title }}</strong>{{ else }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}</li>
+      {{- end }}
+    </ol>
+  </aside>
+  {{- else }}
+  <nav class="series-nav">
+    <span>{{ if gt $idx 0 }}{{ with index $pages (sub $idx 1) }}&larr; <a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}{{ end }}</span>
+    <span>{{ if lt (add $idx 1) (len $pages) }}{{ with index $pages (add $idx 1) }}<a href="{{ .RelPermalink }}">{{ .Title }}</a> &rarr;{{ end }}{{ end }}</span>
+  </nav>
+  {{- end }}
+{{- end -}}

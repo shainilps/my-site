@@ -184,3 +184,35 @@ ul.post-list {
   list-style: none;
   padding-left: 0;
 }
+
+// -------------- POST GROUPING -------------- //
+
+h2.year {
+  font-size: 1rem;
+  margin: 2rem 0 0.5rem;
+
+  small { font-weight: normal; opacity: 0.6; }
+}
+
+ul.post-list li span { display: inline-block; min-width: 7ch; }
+
+.muted { opacity: 0.6; }
+
+.series-list li { margin: 0.6rem 0; }
+
+aside.series {
+  border: thin solid currentColor;
+  padding: 0 1rem;
+  margin: 1rem 0 2rem;
+
+  ol { padding-left: 1.5rem; }
+}
+
+nav.series-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 3rem;
+
+  span:last-child { text-align: right; }
+}
