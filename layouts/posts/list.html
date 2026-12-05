@@ -4,9 +4,10 @@
 
 {{ .Content }}
 
-{{- with site.Taxonomies.series }}
-<p>also grouped by <a href="{{ "series/" | relURL }}">series</a></p>
-{{- end }}
+<p>
+    {{- with site.Taxonomies.series }}<a href="{{ "series/" | relURL }}">series</a> · {{ end -}}
+    <a href="{{ "tags/" | relURL }}">tags</a>
+</p>
 
 {{- range .Pages.GroupByDate "2006" }}
 <h2 class="year">{{ .Key }} <small>({{ len .Pages }})</small></h2>

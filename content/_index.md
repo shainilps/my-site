@@ -2,7 +2,7 @@
 title = 'Shainil P S'
 +++
 
-[posts](/posts/) · [tags](/tags/) · [links](/links/) · [rss](/index.xml)
+[blogs](/posts/) · [links](/links/) · [rss](/index.xml)
 
 Hi, I'm Shainil, a programmer on a quest to become a wizard.
 I rebuild systems on my own to understand them better,
