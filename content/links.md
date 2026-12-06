@@ -17,6 +17,7 @@ type = 'page'
 - [Tiger Beetle](https://tigerbeetle.com/blog/)
 - [Alex Kladov](https://matklad.github.io/)
 - [Stefan Hajnoczi](https://blog.vmsplice.net/)
+- [virt tools planet](https://planet.virt-tools.org/)
 
 ## posts
 

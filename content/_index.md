@@ -4,22 +4,21 @@ title = 'Shainil P S'
 
 [blogs](/posts/) · [links](/links/) · [rss](/index.xml)
 
-Hi, I'm Shainil, a programmer on a quest to become a wizard.
-I rebuild systems on my own to understand them better,
-and write whatever language suits the job. I love some functional programming too.
-Mail is very much preferred if you ever want to get in touch.
+Hi, I'm Shainil, a programmer on a quest to become a wizard. I rebuild systems on my own to
+understand them better, and write whatever language suits the job. I love some functional
+programming too. I'm a bit of a geek about sandboxing and virtualization, and that's mostly what I
+write about. Mail is very much preferred if you ever want to get in touch.
 
-[email](mailto:shainilps.work@gmail.com) · [github](https://github.com/shainilps) · [twitter](https://twitter.com/shainilps) · [linkedin](https://linkedin.com/in/shainilps)
+[email](mailto:shainilps.work@gmail.com) · [github](https://github.com/shainilps) ·
+[twitter](https://twitter.com/shainilps) · [linkedin](https://linkedin.com/in/shainilps)
 
 **currently working on**
 
-- box: a sandbox for agents on Firecracker microVMs, where you can save,
-undo and copy a whole running machine
-- Learning Linux namespaces, cgroups and eBPF along the way
-
+- mayu: an abstraction over microVMs like Firecracker that lets agents spin up more machines.
+- Learning Linux namespaces, cgroups and sandboxing techniques
 
 **rabbit holes I'm in**
 
-- Infrastructure Systems and Networking
-- Studying Operating Systems and thier Architecture.
-- Trying to build a habit of sketching. (It's hard to stay consistent)
+- Computer Networking
+- QEMU and KVM
+- Trying to build a habit of sketching.

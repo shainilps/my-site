@@ -5,7 +5,7 @@ weight = 1
 title = "Shainil P S"
 
 [params]
-  description = "Hi, I'm Shainil, a programmer. I rebuild systems on my own to understand them better, and write whatever language suits the job. I love some functional programming too. Interested in operating systems, infrastructure systems and networking."
+  description = "Hi, I'm Shainil, a programmer. I rebuild systems on my own to understand them better, and write whatever language suits the job. I love some functional programming too. I'm a bit of a geek about sandboxing and virtualization, and that's mostly what I write about. Also into operating systems, Linux internals, KVM and QEMU, computer networking and distributed systems in general."
   copyright = "©2026 Shainil P S"
 
 [params.author]
