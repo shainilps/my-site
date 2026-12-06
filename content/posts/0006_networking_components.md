@@ -52,11 +52,23 @@ Now these are some physical component everyone should know about. But I'm into v
 Virtual Machines. So knowing about host to guest machine networking is important for me. We will
 learn about more than that but I will cover some software layer networking components.
 
+**Tun**: Well its Tun act as an interface like your NIC but instead of having the wire on the other
+end you have an user space program hanlding the derlivery. Let me tell you a best example when you
+setup a VPN you basically get an tun interface(layer 3). So every traffic from your computer goes
+into this interface then on the other end the program decides how to handles those IP packets. Well
+usually VPN program encrypt the IP packets and send it to their own server to make continue the
+reqeust and when they get respnse they write back to this tun device. from kernel perpective it is
+writing or reading from a network interface. that is basically what Tun is.
+
+**Tap**: Tap is very similar to the Tun But It is an layer 2 device.
+
 1. tap/tun
 2. linux bridge
 3. veth pari
-4. networking namespace
-5. NAT(ip tables /nftables masqeurade) + ip forwarding
-6. dnsmasq
-7. macvlan/lacvtap
-8. virtio-net/vhost-net
+
+4. virtio-net/vhost-net
+
+5. networking namespace
+6. NAT(ip tables /nftably vibe coded slop uses XDes masqeurade) + ip forwarding
+7. dnsmasq
+8. macvlan/lacvtap

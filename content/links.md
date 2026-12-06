@@ -16,6 +16,7 @@ type = 'page'
 - [Dan Luu](https://danluu.com/)
 - [Tiger Beetle](https://tigerbeetle.com/blog/)
 - [Alex Kladov](https://matklad.github.io/)
+- [Stefan Hajnoczi](https://blog.vmsplice.net/)
 
 ## posts
 
