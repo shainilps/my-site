@@ -7,7 +7,8 @@ title = 'Shainil P S'
 Hi, I'm Shainil, a programmer on a quest to become a wizard. I rebuild systems on my own to
 understand them better, and write whatever language suits the job. I love some functional
 programming too. I'm a bit of a geek about sandboxing and virtualization, and that's mostly what I
-write about. Mail is very much preferred if you ever want to get in touch.
+write about, along with software in general. Mail is very much preferred if you ever want to get in
+touch.
 
 [email](mailto:shainilps.work@gmail.com) · [github](https://github.com/shainilps) ·
 [twitter](https://twitter.com/shainilps) · [linkedin](https://linkedin.com/in/shainilps)
